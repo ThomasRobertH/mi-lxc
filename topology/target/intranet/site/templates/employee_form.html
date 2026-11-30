@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Fiche RH – ArchiveSure{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>{{ 'Modifier une fiche RH' if employee else 'Ajouter une personne' }}</h1></div></div>
+<form class="panel form-panel" method="post">
+  <div class="two-cols">
+    <label>Nom *<input name="last_name" required value="{{ employee.last_name if employee else '' }}"></label>
+    <label>Prénom *<input name="first_name" required value="{{ employee.first_name if employee else '' }}"></label>
+  </div>
+  <label>Rôle dans l'entreprise *<input name="role" required placeholder="Ex. Responsable logistique" value="{{ employee.role if employee else '' }}"></label>
+  <div class="two-cols">
+    <label>Date d'arrivée *<input type="date" name="arrival_date" required value="{{ employee.arrival_date if employee else '' }}"></label>
+    <label>Date de départ<input type="date" name="departure_date" value="{{ employee.departure_date if employee and employee.departure_date else '' }}"></label>
+  </div>
+  <small>Laisser la date de départ vide si la personne travaille toujours dans l'entreprise.</small>
+  <div class="form-actions"><a class="button secondary" href="{{ url_for('employees') }}">Annuler</a><button class="button" type="submit">Enregistrer</button></div>
+</form>
+{% endblock %}

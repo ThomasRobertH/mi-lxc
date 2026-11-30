@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Accueil – ArchiveSure{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">PORTAIL INTERNE</p>
+  <h1>Bienvenue sur l'intranet<br>Target Solutions</h1>
+  <p>Gestion des contrats de stockage physique et des informations relatives au personnel.</p>
+</section>
+<div class="cards">
+  <a class="card" href="{{ url_for('clients') }}">
+    <div class="card-icon">▣</div><h2>Clients & locations</h2>
+    <p>Coordonnées, contrats, villes de stockage et conteneurs loués.</p>
+    <strong>{{ counts.clients }} clients · {{ counts.rentals }} locations</strong>
+  </a>
+  <a class="card" href="{{ url_for('employees') }}">
+    <div class="card-icon">♙</div><h2>Ressources humaines</h2>
+    <p>Annuaire interne, fonctions et dates de présence dans l'entreprise.</p>
+    <strong>{{ counts.employees }} personnes référencées</strong>
+  </a>
+</div>
+<section class="info-panel">
+  <h2>Target Solutions</h2>
+  <p>Votre partenaire pour la préservation de la mémoire institutionnelle. Cet espace est réservé à la gestion interne des prestations et des équipes.</p>
+</section>
+{% endblock %}

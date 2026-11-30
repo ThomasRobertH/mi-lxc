@@ -1,0 +1,18 @@
+[Unit]
+Description=Target Website Service
+After=network.target
+
+[Service]
+User=www-data         
+Group=www-data      
+WorkingDirectory=/var/www
+
+ExecStart=/usr/bin/python3 /var/www/app.py 
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=always              
+StandardOutput=journal      
+StandardError=journal       
+
+[Install]
+WantedBy=multi-user.target 
+

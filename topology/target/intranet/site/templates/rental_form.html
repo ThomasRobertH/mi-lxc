@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Location – ArchiveSure{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CONTRATS / {{ client.organization }}</p><h1>{{ 'Modifier la location' if rental else 'Ajouter une location' }}</h1></div></div>
+<form class="panel form-panel" method="post">
+  <label>Ville de stockage *<input name="city" required value="{{ rental.city if rental else '' }}"></label>
+  <div class="two-cols">
+    <label>Date de début *<input type="date" name="start_date" required value="{{ rental.start_date if rental else '' }}"></label>
+    <label>Date de fin *<input type="date" name="end_date" required value="{{ rental.end_date if rental else '' }}"></label>
+  </div>
+  <label>Conteneurs (un par ligne, format numéro;nombre de cartons)
+    <textarea name="containers" rows="6" placeholder="ARS-001;120&#10;ARS-002;85">{{ container_text }}</textarea>
+    <small>Exemple : ARS-001;120 signifie que le conteneur ARS-001 contient 120 cartons.</small>
+  </label>
+  <div class="form-actions"><a class="button secondary" href="{{ url_for('clients') }}">Annuler</a><button class="button" type="submit">Enregistrer</button></div>
+</form>
+{% endblock %}

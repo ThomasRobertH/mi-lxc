@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Client – ArchiveSure{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">GESTION COMMERCIALE</p><h1>{{ 'Modifier le client' if client else 'Ajouter un client' }}</h1></div></div>
+<form class="panel form-panel" method="post">
+  <label>Organisation *<input name="organization" required value="{{ client.organization if client else '' }}"></label>
+  <label>Nom et prénom du contact *<input name="contact_name" required value="{{ client.contact_name if client else '' }}"></label>
+  <div class="two-cols">
+    <label>Adresse e-mail<input type="email" name="email" value="{{ client.email if client else '' }}"></label>
+    <label>Téléphone professionnel<input name="phone" value="{{ client.phone if client else '' }}"></label>
+  </div>
+  <label>Numéro de contrat *<input name="contract_number" required value="{{ client.contract_number if client else '' }}"></label>
+  <div class="form-actions"><a class="button secondary" href="{{ url_for('clients') }}">Annuler</a><button class="button" type="submit">Enregistrer</button></div>
+</form>
+{% endblock %}
