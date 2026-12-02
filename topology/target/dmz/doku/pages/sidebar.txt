@@ -1,0 +1,5 @@
+Menu 
+
+* [[:start|Accueil]]
+
+* [[dsi_blog:news|Intranet (accès restreint)]]

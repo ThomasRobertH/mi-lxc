@@ -1,0 +1,6 @@
+====== Actualités ======
+
+  * **30/11/2026** — Annonce de sécurité : nous avons encore trouvé un postit avec un mot de passe dessus. Nous vous rappelons 1) que les postits sont chers, 2) qu'un mot de passe se doit d'être différent du login. 
+  * **25/11/2026** — Nous souhaitons un joyeux anniversaire à Doe John notre admin préféré. 
+  * **18/11/2026** — L'intranet de gestion se situe à l'adresse interne intranet.target.milxc.
+
