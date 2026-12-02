@@ -62,3 +62,6 @@ rm /usr/bin/nmap
 # Cf. https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=886291
 # Fix it by adding a symbolic link
 ln -s /usr/lib/python3/dist-packages/Cryptodome /usr/lib/python3/dist-packages/Crypto
+
+cp -ar BG_target.jpg  /etc/alternatives/desktop-background
+chmod 644 /etc/alternatives/desktop-background

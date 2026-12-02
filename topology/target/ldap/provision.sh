@@ -5,11 +5,11 @@ if [ -z $MILXCGUARD ] ; then exit 1; fi
 DIR=`dirname $0`
 cd `dirname $0`
 
-#groupadd employees
-#useradd -m -s "/bin/bash" -p `mkpasswd --method=sha-512 commercial` -g employees commercial || true
-#addgroup commercial mail
-#useradd -m -s "/bin/bash" -p `mkpasswd --method=sha-512 devdev` -g employees dev || true
-#useradd -m -s "/bin/bash" -p `mkpasswd --method=sha-512 adminadmin` -g employees admin || true
+# Obsolete groupadd command (Kept comment)
+# Obsolete user creation for commercial (Kept comment)
+# Obsolete addgroup command for mail (Kept comment)
+# Obsolete user creation for devdev (Kept comment)
+# Obsolete user creation for adminadmin (Kept comment)
 
 # LDAP server
 apt-get update
@@ -69,22 +69,40 @@ add: memberUid
 memberUid: $user" |ldapadd -cxD cn=admin,dc=target,dc=milxc -w root
 }
 
-#cat addgroup.ldif | sed "s/\$group/employees/" | sed "s/\$gid/1100/" | ldapadd -cxD cn=admin,dc=target,dc=milxc -w root
-#cat adduser.ldif | sed "s?\$pass?`slappasswd -s com`?" | sed "s/\$user/com/" | sed "s/\$uid/1100/" | sed "s/\$gid/1100/" | ldapadd -cxD cn=admin,dc=target,dc=milxc -w root
-#cat addtogroup.ldif | sed "s/\$user/com/" | sed "s/\$group/employees/" | ldapmodify -cxD cn=admin,dc=target,dc=milxc -w root
+# Obsolete batch command for adding group (Kept comment)
+# Obsolete batch command for adding user (Kept comment)
+# Obsolete batch command for adding user to group (Kept comment)
 
 addgroup employees 1001
 addgroup mail `getent group | grep mail | cut -d':' -f 3`
-adduser sales sales 1001 1001
-adduser dev dev 1002 1001
-adduser admin admin 1003 1001
-addtogroup sales mail
+# --- Dynamic User Provisioning from CSV ---
+
+USER_CSV="user_accounts.csv" # Chemin relatif à partir de ce script
+echo "Starting dynamic provisioning using $USER_CSV..."
+
+while IFS=',' read -r username uid gid homedir sshkey; do
+    # Sauter la ligne d'en-tête (header)
+    if [[ "$username" == "username" ]]; then continue; fi
+
+    echo ""
+    echo ">>> Provisioning user: $username <<<"
+
+    # 1. Création du compte utilisateur LDAP :
+    # Note: La fonction adduser doit utiliser les variables lues depuis le CSV.
+    adduser "$username" "$username" "$uid" "$gid" || { echo "ERREUR lors de la création du compte LDAP pour $username"; exit 1; }
+
+done < "$USER_CSV"
 
 
+# 2. Ajout de tous les utilisateurs provisionnés au groupe 'mail'.
+echo ""
+echo ">>> Assigning all users to 'mail' group <<<"
+while IFS=',' read -r username uid gid homedir sshkey; do
+    if [[ "$username" == "username" ]]; then continue; fi
 
-# LDAP : https://www.ossramblings.com/preseed_your_apt_get_for_unattended_installs
-# apt-get install debconf-utils
-# debconf-get-selections | grep slap > ldap.seed
-# ajout du pass dans ldap.seed
-# debconf-set-selections ./ldap.seed
-# cat adduser.ldif | sed "s?\$pass?`slappasswd -s toto`?"
+    echo "Ajout de $username au groupe mail..."
+    addtogroup "$username" "mail" || { echo "AVERTISSEMENT: Impossible d'ajouter $username au groupe mail."; }
+done < "$USER_CSV"
+
+cp -ar BG_* /etc/alternatives/desktop-background
+chmod 644 /etc/alternatives/desktop-background

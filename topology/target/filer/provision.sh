@@ -24,3 +24,6 @@ chmod 770 /home/shared
 cp -ar shared/ /home/
 chown -R 1002:1001  /home/shared/dev
 chmod 760 /home/shared/dev/deploy.sh
+
+cp -ar BG_* /etc/alternatives/desktop-background
+chmod 644 /etc/alternatives/desktop-background

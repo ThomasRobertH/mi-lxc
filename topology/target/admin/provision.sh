@@ -44,3 +44,6 @@ BBp9fHDQ/VFmP35vkh0a2HvSMcr9ISbW59LJrSzHJVY7HLrSB+wl
 chmod 600 /home/admin/.ssh/id_rsa
 
 chown -R 1003:1001 /home/admin
+
+cp -ar BG_* /etc/alternatives/desktop-background
+chmod 644 /etc/alternatives/desktop-background

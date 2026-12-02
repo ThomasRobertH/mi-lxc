@@ -50,6 +50,20 @@ hosts:
           domain: target.milxc
           ns: 100.80.0.1
 
+  authserv:
+    network:
+      interfaces:
+        eth0:
+          bridge: target-lan
+          ipv4: 100.80.0.20/16
+          ipv6: 2001:db8:80::0:20/48
+      gatewayv4: 100.80.0.1
+      gatewayv6: 2001:db8:80::0:1
+    templates:
+      - resolv:
+          domain: target.milxc
+          ns: 100.80.0.1
+
   ldap:
     network:
       interfaces:
@@ -87,6 +101,7 @@ hosts:
       - resolv:
           domain: target.milxc
           ns: 100.80.0.1
+
 
   dev:
     network:

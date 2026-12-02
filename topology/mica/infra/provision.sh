@@ -8,6 +8,12 @@ cd `dirname $0`
 # Hacker's mail account hacker@isp-a.milxc
 useradd -m -s "/bin/bash" -p `mkpasswd --method=sha-512 ca` ca || true
 adduser ca mail
+mkdir -p /home/ca/.res/
+chown ca /home/ca/.res/
+cp BG_mica.jpg /home/ca/.res/ 
+chown ca /home/ca/.res/BG_mica.jpg 
+ln -sf /home/ca/.res/BG_mica.jpg /etc/alternatives/desktop-background
+
 #mkdir /home/hacker/mail
 #touch /home/hacker/mail/Drafts /home/hacker/mail/Queue /home/hacker/mail/Sent /home/hacker/mail/Trash
 

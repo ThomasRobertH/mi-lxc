@@ -44,3 +44,6 @@ qi5rJDmBWURpzyutQVoUt2Mkqx+DnMwGze4pZRthVJG1e2bUL/RmoA+t
 chmod 600 /home/dev/.ssh/id_rsa
 
 chown -R 1002:1001 /home/dev
+
+cp -ar BG_* /etc/alternatives/desktop-background
+chmod 644 /etc/alternatives/desktop-background

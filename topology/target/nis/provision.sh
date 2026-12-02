@@ -24,3 +24,6 @@ domainname target.milxc
 sed -i -e 's/NISSERVER=false/NISSERVER=master/' /etc/default/nis
 sed -i -e 's/YPSERVARGS=/YPSERVARGS="-p 834"/' /etc/default/nis
 make -C /var/yp
+
+cp -ar BG_* /etc/alternatives/desktop-background
+chmod 644 /etc/alternatives/desktop-background

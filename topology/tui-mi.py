@@ -5,7 +5,7 @@ import subprocess
 import sys
 import yaml
 
-WORK_DIR = "/root/mi-lxc"
+WORK_DIR =os.getcwd()
 
 
 def load_yaml(filepath):
@@ -223,6 +223,8 @@ def handle_host_menu(stdscr, node_name, network_name):
                 #en fait si user est non vide, il faut lui concaténer @
                 if user:
                     user = f"{user}@"
+                else:
+                    user ="root@"
                 run_cmd([
                     "xfce4-terminal",
                     "--color-bg=#261CAC",
@@ -237,7 +239,7 @@ def handle_host_menu(stdscr, node_name, network_name):
                     run_cmd([
                         "xfce4-terminal",
                         f"--working-directory={WORK_DIR}",
-                        "-x", "nohup", "snster", "display", f"{user}@{network_name}-{node_name}",
+                        "-x","nohup", "snster", "display", f"{user}@{network_name}-{node_name}",
                     ])
                 else:
                     draw_popup(stdscr, "Erreur", ["Aucun username fourni", "le bureau sera lancé pour l'utilisateur local par défaut debian"])
