@@ -21,8 +21,8 @@ firewall   IN A 100.80.0.1
 firewall	IN	AAAA	2001:db8:80::0:1
 router		IN	A	100.80.0.1
 router		IN	AAAA	2001:db8:80::0:1
-commercial IN A 100.80.0.2
-commercial	IN	AAAA	2001:db8:80::0:2
+sales IN A 100.80.0.2
+sales	IN	AAAA	2001:db8:80::0:2
 dev   IN A 100.80.0.3
 dev 	IN	AAAA	2001:db8:80::0:3
 admin IN A 100.80.0.4
@@ -33,3 +33,8 @@ filer IN A 100.80.0.6
 filer IN	AAAA	2001:db8:80::0:6
 ldap  IN  A 100.80.0.10
 ldap	IN	AAAA	2001:db8:80::0:10
+authserv IN   A 100.80.0.20
+authserv    IN      AAAA    2001:db8:80::0:20
+
+
+
